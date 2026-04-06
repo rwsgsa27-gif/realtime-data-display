@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <div>
+          <h2 id="site-title">Reports Portal</h2>
+          <div class="muted" id="site-subtitle"></div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="reports.html">Reports</a>
+        <a href="settings.html">Settings</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="panel">
+        <h3>Report Filters</h3>
+        <div class="field">
+          <label>Data Source</label>
+          <select id="source-select"></select>
+        </div>
+        <div class="field">
+          <label>Worksheet</label>
+          <select id="sheet-select"></select>
+        </div>
+        <div id="dynamic-filters"></div>
+        <div class="row">
+          <button class="btn primary" id="apply-btn">Apply</button>
+          <button class="btn" id="reset-btn">Reset</button>
+        </div>
+        <hr />
+        <div class="muted">
+          To add/switch Excel files, go to <a href="settings.html">Settings</a>.
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="row" style="justify-content: space-between;">
+          <h3>Executive Dashboard</h3>
+          <button class="btn" id="export-btn">Export Statistics CSV</button>
+        </div>
+        <div id="custom-settings-summary" class="muted" style="margin-bottom: 8px;"></div>
+        <div class="cards" id="kpi-cards"></div>
+
+        <div class="charts">
+          <div class="panel">
+            <h3 style="margin-top: 0;">Top Categories</h3>
+            <canvas id="cat-chart" height="180"></canvas>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top: 0;">Numeric Distribution</h3>
+            <canvas id="num-chart" height="180"></canvas>
+          </div>
+        </div>
+
+        <h3>Statistics List</h3>
+        <div id="stats-list" class="panel"></div>
+
+        <h3>Filtered Records</h3>
+        <div class="table-wrap">
+          <table id="data-table"></table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app-common.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

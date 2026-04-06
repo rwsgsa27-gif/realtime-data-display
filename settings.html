@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Settings</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <div>
+          <h2>Website Settings</h2>
+          <div class="muted">Unlimited custom settings + data sources</div>
+        </div>
+      </div>
+      <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="reports.html">Reports</a>
+        <a class="active" href="settings.html">Settings</a>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="panel">
+        <h3>General</h3>
+        <div class="field">
+          <label>Website Title</label>
+          <input id="site-title-input" placeholder="Portal title" />
+        </div>
+        <div class="field">
+          <label>Website Subtitle</label>
+          <input id="site-subtitle-input" placeholder="Subtitle" />
+        </div>
+        <div class="field">
+          <label>Default Currency</label>
+          <input id="currency-input" placeholder="SAR" />
+        </div>
+        <div class="field">
+          <label>KPI Cards Per Row</label>
+          <input id="cards-per-row-input" type="number" min="2" max="6" />
+        </div>
+        <button class="btn primary" id="save-general-btn">Save General Settings</button>
+        <div id="general-status" class="success"></div>
+      </aside>
+
+      <main class="panel">
+        <h3>Custom Settings (Unlimited)</h3>
+        <div id="custom-settings-list"></div>
+        <div class="setting-item">
+          <input id="new-setting-key" placeholder="Setting key (example: regionLabel)" />
+          <input id="new-setting-value" placeholder="Setting value (example: Western Province)" />
+          <button class="btn" id="add-setting-btn">Add</button>
+        </div>
+
+        <hr />
+
+        <h3>Excel Data Sources</h3>
+        <div class="field">
+          <label>Upload one or more Excel files (.xlsx/.xls)</label>
+          <input id="excel-upload" type="file" accept=".xlsx,.xls" multiple />
+        </div>
+        <div class="row">
+          <button class="btn" id="import-btn">Import Files</button>
+          <button class="btn" id="set-active-btn">Set Selected as Active</button>
+        </div>
+        <div id="file-status" class="success"></div>
+        <div class="table-wrap">
+          <table id="files-table"></table>
+        </div>
+
+        <h3>Presentation Templates</h3>
+        <p class="muted">Imported template files for report-style reference:</p>
+        <ul>
+          <li><a href="templates/PPT1.pptx" download>PPT1.pptx</a></li>
+          <li><a href="templates/PPT2.pptx" download>PPT2.pptx</a></li>
+          <li><a href="templates/PPT3.pptx" download>PPT3.pptx</a></li>
+          <li><a href="templates/PPT4.pptx" download>PPT4.pptx</a></li>
+        </ul>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/app-common.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
